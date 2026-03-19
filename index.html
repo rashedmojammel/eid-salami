@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌙 Eid Salami Lucky Draw</title>
+<title>ঈদ সালামি লাকি ড্র 🌙</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Da+2:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #f0c040;
-    --gold2: #e8a800;
+    --gold:       #f0c040;
+    --gold2:      #e8a800;
     --deep-green: #0d4a2e;
+    --mid-green:  #1a6b3e;
+    --cream:      #fdf6e3;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,30 +23,30 @@
     font-family: 'Baloo Da 2', cursive;
     overflow-x: hidden;
     position: relative;
-    padding: 24px 12px;
+    padding: 20px 12px;
   }
 
-  /* ── Starfield ── */
+  /* ── Stars ── */
   .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .star {
     position: absolute; background: var(--gold); border-radius: 50%;
     animation: twinkle 2s infinite alternate;
   }
   @keyframes twinkle {
-    from { opacity: 0.15; transform: scale(0.7); }
-    to   { opacity: 1;    transform: scale(1.3); }
+    from { opacity: 0.2; transform: scale(0.8); }
+    to   { opacity: 1;   transform: scale(1.2); }
   }
 
-  /* ── Floating moon ── */
+  /* ── Moon ── */
   .moon {
-    position: fixed; top: 18px; right: 36px;
-    width: 66px; height: 66px; z-index: 1;
-    filter: drop-shadow(0 0 14px #f0c04088);
+    position: fixed; top: 20px; right: 40px;
+    width: 70px; height: 70px; z-index: 1;
     animation: floatMoon 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(240,192,64,0.5));
   }
   @keyframes floatMoon {
     0%,100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
+    50%     { transform: translateY(-10px); }
   }
 
   /* ── Main card ── */
@@ -53,70 +55,80 @@
     background: linear-gradient(160deg, #1a6b3e 0%, #0d4a2e 60%, #083322 100%);
     border: 3px solid var(--gold);
     border-radius: 28px;
-    padding: 28px 28px 26px;
-    width: 430px;
-    max-width: 100%;
-    box-shadow: 0 0 60px rgba(240,192,64,0.2), 0 20px 60px rgba(0,0,0,0.5);
+    padding: 30px 28px 28px;
+    width: 400px; max-width: 100%;
+    box-shadow: 0 0 60px rgba(240,192,64,0.25), 0 20px 60px rgba(0,0,0,0.5);
     text-align: center;
   }
 
-  .ornament { color: var(--gold); font-size: 1.5rem; letter-spacing: 6px; margin-bottom: 2px; }
+  .ornament { color: var(--gold); font-size: 1.8rem; letter-spacing: 6px; margin-bottom: 2px; }
 
   h1 {
     font-family: 'Amiri', serif;
-    color: var(--gold); font-size: 1.9rem; line-height: 1.2;
+    color: var(--gold); font-size: 2rem; line-height: 1.2;
     text-shadow: 0 2px 8px rgba(0,0,0,0.4);
   }
   h1 span {
-    display: block; font-family: 'Baloo Da 2', cursive;
-    font-size: 0.82rem; font-weight: 600; color: #a8dbb5;
-    letter-spacing: 3px; text-transform: uppercase; margin-top: 2px;
+    display: block;
+    font-family: 'Baloo Da 2', cursive;
+    font-size: 0.82rem; font-weight: 600;
+    color: #a8dbb5; letter-spacing: 3px;
+    text-transform: uppercase; margin-top: 2px;
   }
 
-  .divider {
-    display: flex; align-items: center; gap: 10px; margin: 14px 0;
-  }
+  /* Divider */
+  .divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
   .divider::before,.divider::after {
     content:''; flex:1; height:1px;
     background: linear-gradient(to right, transparent, var(--gold), transparent);
   }
-  .divider-icon { color: var(--gold); font-size: 1rem; }
+  .divider-icon { color: var(--gold); font-size: 1.1rem; }
 
-  /* ── Wheel wrap ── */
+  /* ── Player badge ── */
+  .player-badge {
+    display: none; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(240,192,64,0.3);
+    border-radius: 30px; padding: 4px 14px 4px 10px;
+    margin-bottom: 12px; font-size: 0.8rem; color: #a8dbb5;
+  }
+  .player-badge.visible { display: inline-flex; }
+  .pdot { width:8px;height:8px;border-radius:50%;background:#4caf50;
+          box-shadow:0 0 6px #4caf50;animation:pdot 1.4s ease-in-out infinite; }
+  @keyframes pdot { 0%,100%{opacity:1;}50%{opacity:.3;} }
+  .player-badge strong { color: var(--gold); }
+
+  /* ── Wheel container ── */
   .wheel-wrap {
     position: relative;
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 20px;
-    width: 330px; height: 330px;
+    width: 280px; height: 280px;
   }
 
   .pointer {
-    position: absolute; top: -18px; left: 50%;
-    transform: translateX(-50%);
-    z-index: 20;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+    position: absolute; top: -14px; left: 50%;
+    transform: translateX(-50%); z-index: 20;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
   }
-  .pointer svg { width: 38px; height: 38px; }
+  .pointer svg { width: 34px; height: 34px; }
 
   canvas#wheel {
     border-radius: 50%;
-    box-shadow:
-      0 0 0 5px var(--gold),
-      0 0 0 10px #7a5c00,
-      0 0 40px rgba(240,192,64,0.3),
-      0 8px 30px rgba(0,0,0,0.6);
-    display: block;
-    width: 330px; height: 330px;
+    box-shadow: 0 0 0 5px var(--gold),
+                0 0 0 9px rgba(240,192,64,0.25),
+                0 8px 30px rgba(0,0,0,0.6);
+    display: block; width: 280px; height: 280px;
   }
 
   .hub {
     position: absolute;
-    width: 56px; height: 56px; border-radius: 50%;
+    width: 52px; height: 52px; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffe082, #e8a800);
     border: 3px solid #fff8e1;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem; z-index: 15;
+    font-size: 1.4rem; z-index: 15;
   }
 
   /* ── Result box ── */
@@ -126,257 +138,244 @@
     border-radius: 16px; padding: 14px 20px; margin-bottom: 18px;
     min-height: 82px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: border-color 0.3s;
+    transition: border-color .3s;
   }
   .result-box.big-win {
     border-color: #ff9800;
-    animation: resultGlow 1s ease-in-out infinite alternate;
+    animation: bigGlow 1.2s ease-in-out infinite alternate;
   }
-  @keyframes resultGlow {
-    from { box-shadow: 0 0 20px #ff980033; }
-    to   { box-shadow: 0 0 50px #ff9800aa, 0 0 80px #f0c04044; }
+  @keyframes bigGlow {
+    from { box-shadow: 0 0 20px rgba(255,152,0,0.3); }
+    to   { box-shadow: 0 0 50px rgba(255,152,0,0.8), 0 0 80px rgba(240,192,64,0.3); }
   }
-  .result-label {
-    color: #a8dbb5; font-size: 0.75rem; letter-spacing: 2px;
-    text-transform: uppercase; margin-bottom: 3px;
-  }
+  .result-label { color: #a8dbb5; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
   .result-amount {
     font-size: 2.6rem; font-weight: 800; color: var(--gold);
     text-shadow: 0 0 20px rgba(240,192,64,0.6); line-height: 1;
   }
-  .result-amount.celebrate { animation: pop 0.5s cubic-bezier(.36,.07,.19,.97); }
-  @keyframes pop {
-    0%  { transform: scale(1); }
-    40% { transform: scale(1.45); }
-    70% { transform: scale(0.93); }
-    100%{ transform: scale(1); }
-  }
-  .result-sub { font-size: 0.85rem; color: #c8e6c9; margin-top: 4px; }
-  .result-placeholder { color: rgba(168,219,181,0.4); font-size: 0.85rem; letter-spacing: 1px; }
+  .result-amount.celebrate { animation: pop .5s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes pop { 0%{transform:scale(1);}40%{transform:scale(1.45);}70%{transform:scale(.93);}100%{transform:scale(1);} }
+  .result-sub { font-size: 0.85rem; color: #c8e6c9; margin-top: 3px; }
+  .result-placeholder { color: rgba(168,219,181,0.45); font-size: 0.85rem; letter-spacing: 1px; }
 
   /* ── Spin button ── */
   .spin-btn {
-    width: 100%; padding: 14px;
-    border: none; border-radius: 14px;
+    width: 100%; padding: 14px; border: none; border-radius: 14px;
     background: linear-gradient(135deg, #f0c040 0%, #e8a800 100%);
     color: var(--deep-green);
     font-family: 'Baloo Da 2', cursive;
-    font-size: 1.1rem; font-weight: 800;
-    cursor: pointer; letter-spacing: 1px; text-transform: uppercase;
+    font-size: 1.1rem; font-weight: 800; cursor: pointer;
+    letter-spacing: 1px; text-transform: uppercase;
     box-shadow: 0 4px 15px rgba(240,192,64,0.4), 0 2px 6px rgba(0,0,0,0.3);
-    transition: all 0.2s; position: relative; overflow: hidden;
+    transition: all .2s; position: relative; overflow: hidden;
   }
   .spin-btn::after {
-    content:''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 50%);
     pointer-events: none;
   }
-  .spin-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(240,192,64,0.5); }
-  .spin-btn:active:not(:disabled) { transform: translateY(0); }
-  .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .spin-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 25px rgba(240,192,64,.5); }
+  .spin-btn:active:not(:disabled) { transform:translateY(0); }
+  .spin-btn:disabled { opacity:.6; cursor:not-allowed; }
 
   /* ── History ── */
   .history { margin-top: 18px; text-align: left; }
-  .history-title {
-    color: #a8dbb5; font-size: 0.72rem; letter-spacing: 2px;
-    text-transform: uppercase; margin-bottom: 7px;
-  }
-  .history-list { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; }
+  .history-title { color:#a8dbb5; font-size:.72rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; }
+  .history-list { display:flex; flex-wrap:wrap; gap:5px; min-height:28px; }
   .history-chip {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(240,192,64,0.3);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(240,192,64,.3);
     border-radius: 20px; padding: 3px 11px;
-    font-size: 0.8rem; color: var(--gold); font-weight: 600;
-    animation: fadeIn 0.3s ease;
+    font-size: .8rem; color: var(--gold); font-weight:600;
+    animation: fadeIn .3s ease;
   }
-  .history-chip.rare { border-color: #ff9800; background: rgba(255,152,0,0.12); color: #ffb74d; }
-  @keyframes fadeIn {
-    from { opacity:0; transform:scale(0.8); }
-    to   { opacity:1; transform:scale(1); }
-  }
+  .history-chip.rare { border-color:#ff9800; background:rgba(255,152,0,.12); color:#ffb74d; }
+  @keyframes fadeIn { from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);} }
 
   .total-row {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 8px; padding-top: 8px;
-    border-top: 1px solid rgba(240,192,64,0.2);
-    color: #c8e6c9; font-size: 0.8rem;
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:8px; padding-top:8px;
+    border-top:1px solid rgba(240,192,64,.2);
+    color:#c8e6c9; font-size:.8rem;
   }
-  .total-row strong { color: var(--gold); font-size: 1rem; }
+  .total-row strong { color:var(--gold); font-size:1rem; }
+
+  /* ── Lock overlay ── */
+  .lock-overlay {
+    display:none; position:absolute; inset:0; z-index:30;
+    background:rgba(8,51,34,.88); border-radius:26px;
+    backdrop-filter:blur(4px);
+    flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  }
+  .lock-overlay.visible { display:flex; }
+  .lock-icon { font-size:2.6rem; animation:lpulse 1.4s ease-in-out infinite; }
+  @keyframes lpulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.12);} }
+  .lock-title { font-family:'Amiri',serif; color:var(--gold); font-size:1.3rem; }
+  .lock-ring { width:32px;height:32px;border-radius:50%;border:3px solid rgba(240,192,64,.2);border-top-color:var(--gold);animation:spinR .8s linear infinite; }
+  @keyframes spinR { to{transform:rotate(360deg);} }
+  .lock-msg { color:rgba(168,219,181,.65); font-size:.82rem; text-align:center; padding:0 20px; }
+
+  /* ── Name modal ── */
+  .modal-bg {
+    display:none; position:fixed; inset:0; z-index:200;
+    background:rgba(0,0,0,.7); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center;
+  }
+  .modal-bg.visible { display:flex; }
+  .modal-card {
+    background:linear-gradient(160deg,#1a6b3e,#083322);
+    border:2px solid var(--gold); border-radius:24px;
+    padding:34px 28px; width:330px; max-width:90vw; text-align:center;
+    box-shadow:0 0 60px rgba(240,192,64,.25);
+    animation:mPop .4s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes mPop { from{transform:scale(.65);opacity:0;}to{transform:scale(1);opacity:1;} }
+  .modal-icon { font-size:2.4rem; margin-bottom:10px; }
+  .modal-title { font-family:'Amiri',serif; color:var(--gold); font-size:1.5rem; margin-bottom:4px; }
+  .modal-sub { color:#a8dbb5; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:18px; }
+  .modal-input {
+    width:100%; padding:12px 16px;
+    background:rgba(0,0,0,.3); border:2px solid rgba(240,192,64,.35);
+    border-radius:12px; color:#fdf6e3;
+    font-family:'Baloo Da 2',cursive; font-size:1rem;
+    outline:none; margin-bottom:14px; transition:border-color .2s;
+  }
+  .modal-input:focus { border-color:var(--gold); }
+  .modal-input::placeholder { color:rgba(255,255,255,.25); }
+  .modal-btn {
+    width:100%; padding:12px; border:none; border-radius:12px;
+    background:linear-gradient(135deg,#f0c040,#e8a800);
+    color:var(--deep-green);
+    font-family:'Baloo Da 2',cursive; font-size:1rem; font-weight:800;
+    cursor:pointer; transition:transform .15s,box-shadow .15s;
+  }
+  .modal-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(240,192,64,.4); }
 
   /* Confetti canvas */
-  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+  #confetti-canvas { position:fixed; inset:0; pointer-events:none; z-index:100; }
 
-  /* ── Queue / Lock overlay ── */
-  .lock-overlay {
-    display: none;
-    position: absolute; inset: 0; z-index: 30;
-    background: rgba(8,51,34,0.88);
-    border-radius: 26px;
-    backdrop-filter: blur(4px);
-    flex-direction: column; align-items: center; justify-content: center;
-    gap: 12px;
-    animation: fadeIn 0.3s ease;
+  /* ── Fake-out suspense banner ── */
+  .fakeout-banner {
+    display:none; position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(0); z-index:25;
+    background:linear-gradient(135deg,#7b1fa2,#4a148c);
+    border:2px solid #f0c040; border-radius:16px;
+    padding:14px 22px; text-align:center;
+    box-shadow:0 0 40px rgba(240,192,64,.5);
+    pointer-events:none; white-space:nowrap;
   }
-  .lock-overlay.visible { display: flex; }
-  .lock-icon { font-size: 3rem; animation: pulse 1.4s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.15);} }
-  .lock-title {
-    font-family: 'Amiri', serif;
-    color: var(--gold); font-size: 1.4rem;
-    text-shadow: 0 0 20px #f0c04066;
+  .fakeout-banner.show {
+    display:block;
+    animation:foPop .35s cubic-bezier(.175,.885,.32,1.275) forwards;
   }
-  .lock-msg { color: #a8dbb5; font-size: 0.85rem; letter-spacing: 1px; text-align: center; padding: 0 20px; }
-  .lock-spinner {
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 3px solid rgba(240,192,64,0.2);
-    border-top-color: var(--gold);
-    animation: spin-ring 0.8s linear infinite;
-  }
-  @keyframes spin-ring { to { transform: rotate(360deg); } }
+  .fakeout-banner.hide { animation:foShrink .25s ease-in forwards; }
+  @keyframes foPop    { to{transform:translate(-50%,-50%) scale(1);} }
+  @keyframes foShrink { from{transform:translate(-50%,-50%) scale(1);opacity:1;} to{transform:translate(-50%,-50%) scale(0);opacity:0;} }
+  .fakeout-emoji { font-size:2rem; display:block; }
+  .fakeout-text  { font-family:'Amiri',serif; color:#f0c040; font-size:1.1rem; margin-top:4px; }
+  .fakeout-sub   { color:#ce93d8; font-size:.75rem; margin-top:2px; letter-spacing:1px; }
 
-  /* Name entry modal */
-  .name-modal {
-    display: none;
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.7);
-    align-items: center; justify-content: center;
-    backdrop-filter: blur(6px);
+  /* Wheel shake on fakeout */
+  @keyframes wheelShake {
+    0%,100%{transform:translateX(0);}
+    15%{transform:translateX(-7px) rotate(-1deg);}
+    30%{transform:translateX(7px) rotate(1deg);}
+    45%{transform:translateX(-4px);}
+    60%{transform:translateX(4px);}
+    75%{transform:translateX(-2px);}
   }
-  .name-modal.visible { display: flex; }
-  .name-modal-card {
-    background: linear-gradient(160deg, #1a6b3e, #083322);
-    border: 2px solid var(--gold);
-    border-radius: 20px;
-    padding: 32px 28px;
-    width: 340px; max-width: 90vw;
-    text-align: center;
-    box-shadow: 0 0 60px rgba(240,192,64,0.3);
-    animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
-  }
-  @keyframes popIn { from{transform:scale(0.7);opacity:0;} to{transform:scale(1);opacity:1;} }
-  .name-modal-icon { font-size: 2.5rem; margin-bottom: 10px; }
-  .name-modal-title {
-    font-family: 'Amiri', serif; color: var(--gold);
-    font-size: 1.5rem; margin-bottom: 6px;
-  }
-  .name-modal-sub { color: #a8dbb5; font-size: 0.82rem; margin-bottom: 18px; letter-spacing: 1px; }
-  .name-input {
-    width: 100%; padding: 12px 16px;
-    background: rgba(0,0,0,0.35);
-    border: 2px solid rgba(240,192,64,0.4);
-    border-radius: 12px;
-    color: #fff; font-family: 'Baloo Da 2', cursive; font-size: 1rem;
-    outline: none; margin-bottom: 14px;
-    transition: border-color 0.2s;
-  }
-  .name-input:focus { border-color: var(--gold); }
-  .name-input::placeholder { color: rgba(255,255,255,0.3); }
-  .name-submit {
-    width: 100%; padding: 12px;
-    border: none; border-radius: 12px;
-    background: linear-gradient(135deg, #f0c040, #e8a800);
-    color: var(--deep-green);
-    font-family: 'Baloo Da 2', cursive; font-size: 1rem; font-weight: 800;
-    cursor: pointer; letter-spacing: 1px;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .name-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,192,64,0.4); }
-
-  /* Current player badge */
-  .player-badge {
-    display: none;
-    align-items: center; gap: 8px;
-    background: rgba(0,0,0,0.25);
-    border: 1px solid rgba(240,192,64,0.35);
-    border-radius: 30px;
-    padding: 5px 14px;
-    margin-bottom: 14px;
-    font-size: 0.82rem; color: #c8e6c9;
-  }
-  .player-badge.visible { display: inline-flex; }
-  .player-badge strong { color: var(--gold); }
-  .player-dot { width:8px;height:8px;border-radius:50%;background:#4caf50;animation:pulse 1.4s infinite; }
+  .wheel-wrap.shaking { animation:wheelShake .55s ease; }
 </style>
 </head>
 <body>
 
 <div class="stars" id="stars"></div>
 
-<!-- Floating Moon -->
-<svg class="moon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M55 10 A40 40 0 1 0 55 90 A28 28 0 1 1 55 10Z" fill="#f0c040" opacity="0.92"/>
+<!-- Crescent Moon -->
+<svg class="moon" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 35c0 13.807-11.193 25-25 25a24.94 24.94 0 01-10-2.08C22.65 61.16 28.57 63 35 63c15.464 0 28-12.536 28-28 0-10.457-5.716-19.573-14.171-24.394A24.94 24.94 0 0150 21c0 7.733 0 6.733 0 14z" fill="#f0c040" opacity="0.95"/>
+  <circle cx="48" cy="18" r="2.5" fill="#f0c040" opacity="0.7"/>
+  <circle cx="56" cy="28" r="1.5" fill="#f0c040" opacity="0.5"/>
 </svg>
 
 <canvas id="confetti-canvas"></canvas>
 
-<!-- ════ Name Entry Modal ════ -->
-<div class="name-modal visible" id="nameModal">
-  <div class="name-modal-card">
-    <div class="name-modal-icon">🌙</div>
-    <div class="name-modal-title">আপনার নাম লিখুন</div>
-    <div class="name-modal-sub">ENTER YOUR NAME TO JOIN THE DRAW</div>
-    <input class="name-input" id="nameInput" type="text" placeholder="আপনার নাম…" maxlength="30" autocomplete="off"/>
-    <button class="name-submit" onclick="submitName()">✨ প্রবেশ করুন</button>
+<!-- ── Name Modal ── -->
+<div class="modal-bg visible" id="nameModal">
+  <div class="modal-card">
+    <div class="modal-icon">🌙</div>
+    <div class="modal-title">ঈদ মোবারক!</div>
+    <div class="modal-sub">আপনার নাম লিখুন</div>
+    <input class="modal-input" id="nameInput" type="text" placeholder="আপনার নাম…" maxlength="30" autocomplete="off"/>
+    <button class="modal-btn" onclick="submitName()">✨ শুরু করুন</button>
   </div>
 </div>
 
-<!-- ════ CARD ════ -->
+<!-- ── Main Card ── -->
 <div class="card">
 
-  <!-- Lock overlay — shown when another person is spinning -->
+  <!-- Lock overlay -->
   <div class="lock-overlay" id="lockOverlay">
     <div class="lock-icon">🔒</div>
     <div class="lock-title">অপেক্ষা করুন</div>
-    <div class="lock-spinner"></div>
-    <div class="lock-msg" id="lockMsg">অন্য কেউ এখন স্পিন করছে…<br>একটু অপেক্ষা করুন।</div>
+    <div class="lock-ring"></div>
+    <div class="lock-msg" id="lockMsg">অন্য কেউ এখন স্পিন করছে…</div>
+  </div>
+
+  <!-- Fake-out suspense banner -->
+  <div class="fakeout-banner" id="fakeoutBanner">
+    <span class="fakeout-emoji">😱</span>
+    <div class="fakeout-text">১০০০ টাকা?!</div>
+    <div class="fakeout-sub">নাকি না…? 👀</div>
   </div>
 
   <div class="ornament">✦ ✦ ✦</div>
-  <h1>🌙 Eid Salami Lucky Draw
-    <span>✨ ঈদ মোবারক ✨</span>
+  <h1>ঈদ সালামি 🌙
+    <span>Eid Salami Lucky Draw</span>
   </h1>
 
+  <div class="divider"><span class="divider-icon">☽</span></div>
+
+  <!-- Player badge -->
   <div class="player-badge" id="playerBadge">
-    <span class="player-dot"></span>
+    <span class="pdot"></span>
     <span>খেলছেন: <strong id="playerName">—</strong></span>
   </div>
-
-  <div class="divider"><span class="divider-icon">🎁</span></div>
 
   <!-- Wheel -->
   <div class="wheel-wrap">
     <div class="pointer">
-      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff176"/>
-            <stop offset="100%" stop-color="#e8a800"/>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8c0"/>
+            <stop offset="100%" stop-color="#c8880a"/>
           </linearGradient>
         </defs>
-        <polygon points="24,4 40,36 24,28 8,36" fill="url(#pGrad)" stroke="#7a5c00" stroke-width="1.5"/>
+        <polygon points="17,2 28,30 17,23 6,30" fill="url(#pg)" stroke="#7a5c00" stroke-width="1.2"/>
       </svg>
     </div>
-    <canvas id="wheel" width="660" height="660"></canvas>
-    <div class="hub">🌙</div>
+    <canvas id="wheel" width="560" height="560"></canvas>
+    <div class="hub">🪙</div>
   </div>
 
   <!-- Result -->
   <div class="result-box" id="resultBox">
-    <span class="result-placeholder">স্পিন করুন এবং আপনার সালামি জিতুন!</span>
+    <div class="result-label">তোমার সালামি</div>
+    <div class="result-amount" id="resultAmount">?</div>
+    <div class="result-sub" id="resultSub">স্পিন করো!</div>
   </div>
 
   <!-- Spin button -->
-  <button class="spin-btn" id="spinBtn" onclick="spin()">🎰 স্পিন করুন!</button>
+  <button class="spin-btn" id="spinBtn" onclick="spin()">🎉 সালামি নাও!</button>
 
   <!-- History -->
-  <div class="history">
-    <div class="history-title">সর্বশেষ ফলাফল</div>
-    <div class="history-list" id="historyList">
-      <span style="color:rgba(168,219,181,0.3);font-size:0.8rem;">এখনো কোনো স্পিন নেই…</span>
-    </div>
+  <div class="history" id="historySection" style="display:none">
+    <div class="history-title">আগের সালামি</div>
+    <div class="history-list" id="historyList"></div>
     <div class="total-row">
       <span>মোট স্পিন: <strong id="spinTotal">0</strong></span>
-      <span>মোট সালামি: <strong id="totalTk">৳0</strong></span>
+      <span>মোট সালামি: <strong id="totalAmount">৳0</strong></span>
     </div>
   </div>
 
@@ -384,80 +383,88 @@
 
 <script>
 // ─────────────────────────────────────────────
-//  SEGMENTS — label, value, weight, color
-//  Small (1–10 Tk) combined weight ≈ 90%
-//  Rare  (15+ Tk)  combined weight ≈ 10%
+//  SEGMENTS — weighted probability
+//  Small (1–10 Tk) ~90% | Rare (15+) ~10%
 // ─────────────────────────────────────────────
 const segments = [
-  { label:"1",    value:1,    weight:18,  color:"#2E7D32" },
-  { label:"2",    value:2,    weight:18,  color:"#1565C0" },
-  { label:"3.5",  value:3.5,  weight:12,  color:"#6A1B9A" },
-  { label:"5",    value:5,    weight:14,  color:"#AD1457" },
-  { label:"6",    value:6,    weight:8,   color:"#00695C" },
-  { label:"7",    value:7,    weight:7,   color:"#558B2F" },
-  { label:"8",    value:8,    weight:6,   color:"#0277BD" },
-  { label:"9",    value:9,    weight:4,   color:"#4527A0" },
-  { label:"10",   value:10,   weight:3,   color:"#B71C1C" },
-  { label:"15",   value:15,   weight:2.5, color:"#E65100" },
-  { label:"50",   value:50,   weight:2,   color:"#880E4F" },
-  { label:"200",  value:200,  weight:1.5, color:"#1A237E" },
-  { label:"500",  value:500,  weight:1.2, color:"#BF360C" },
-  { label:"600",  value:600,  weight:0.5, color:"#4A148C" },
-  { label:"1000", value:1000, weight:0.3, color:"#7B1FA2" },
+  { label:"1",    value:1,    weight:18,  color:"#1b5e20" },
+  { label:"2",    value:2,    weight:18,  color:"#0d47a1" },
+  { label:"3.5",  value:3.5,  weight:12,  color:"#4a148c" },
+  { label:"5",    value:5,    weight:14,  color:"#880e4f" },
+  { label:"6",    value:6,    weight:8,   color:"#004d40" },
+  { label:"7",    value:7,    weight:7,   color:"#33691e" },
+  { label:"8",    value:8,    weight:6,   color:"#01579b" },
+  { label:"9",    value:9,    weight:4,   color:"#311b92" },
+  { label:"10",   value:10,   weight:3,   color:"#b71c1c" },
+  { label:"15",   value:15,   weight:2.5, color:"#e65100" },
+  { label:"50",   value:50,   weight:2,   color:"#6a1b9a" },
+  { label:"200",  value:200,  weight:1.5, color:"#1a237e" },
+  { label:"500",  value:500,  weight:1.2, color:"#b71c1c" },
+  { label:"600",  value:600,  weight:0.5, color:"#37474f" },
+  { label:"1000", value:1000, weight:0.3, color:"#4e342e" },
 ];
 
-const totalWeight = segments.reduce((s,seg)=>s+seg.weight,0);
+const totalWeight = segments.reduce((s,x)=>s+x.weight, 0);
 const N   = segments.length;
-const ARC = (2*Math.PI)/N;
+const ARC = (2*Math.PI) / N;
 
-// ─────────────────────────────────────────────
-//  WEIGHTED RANDOM — returns winning index
-// ─────────────────────────────────────────────
+// Weighted random — picks segment index based on weight
 function weightedRandom(){
-  let rand=Math.random()*totalWeight;
-  for(let i=0;i<segments.length;i++){rand-=segments[i].weight;if(rand<=0)return i;}
-  return segments.length-1;
+  let r = Math.random() * totalWeight;
+  for(let i=0;i<N;i++){ r -= segments[i].weight; if(r<=0) return i; }
+  return N-1;
 }
 
 // ─────────────────────────────────────────────
-//  CANVAS DRAW
+//  CANVAS
 // ─────────────────────────────────────────────
-const canvas=document.getElementById('wheel');
-const ctx=canvas.getContext('2d');
-let currentAngle=0, spinning=false, spinCount=0, totalSalami=0;
-let hasSpun = false; // 🔒 one spin per session flag
-const history=[];
+const canvas = document.getElementById('wheel');
+const ctx    = canvas.getContext('2d');
+let currentAngle = 0;
+let spinning     = false;
+let spinCount    = 0;
+let totalSalami  = 0;
+let hasSpun      = false; // one-spin lock
 
-function drawWheel(rotation){
-  const W=canvas.width, cx=W/2, cy=W/2, r=W/2-6, inner=r*0.17;
+function drawWheel(rot){
+  const W=canvas.width, cx=W/2, cy=W/2, r=W/2-6, inner=r*.16;
   ctx.clearRect(0,0,W,W);
+
   for(let i=0;i<N;i++){
-    const startA=rotation+i*ARC, endA=startA+ARC, seg=segments[i];
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,startA,endA); ctx.closePath();
+    const sa=rot+i*ARC, ea=sa+ARC, seg=segments[i];
+
+    // Slice fill
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,sa,ea); ctx.closePath();
     ctx.fillStyle=seg.color; ctx.fill();
-    // depth
-    const grad=ctx.createRadialGradient(cx,cy,inner,cx,cy,r);
-    grad.addColorStop(0,'rgba(255,255,255,0.06)'); grad.addColorStop(1,'rgba(0,0,0,0.28)');
-    ctx.fillStyle=grad; ctx.fill();
-    // divider
+
+    // Depth sheen
+    const g=ctx.createRadialGradient(cx,cy,inner,cx,cy,r);
+    g.addColorStop(0,'rgba(255,255,255,.07)'); g.addColorStop(1,'rgba(0,0,0,.28)');
+    ctx.fillStyle=g; ctx.fill();
+
+    // Gold divider spoke
     ctx.beginPath();
-    ctx.moveTo(cx+Math.cos(startA)*inner,cy+Math.sin(startA)*inner);
-    ctx.lineTo(cx+Math.cos(startA)*r,   cy+Math.sin(startA)*r);
-    ctx.strokeStyle='#f0c04088'; ctx.lineWidth=2; ctx.stroke();
-    // label
+    ctx.moveTo(cx+Math.cos(sa)*inner, cy+Math.sin(sa)*inner);
+    ctx.lineTo(cx+Math.cos(sa)*r,     cy+Math.sin(sa)*r);
+    ctx.strokeStyle='rgba(240,192,64,.55)'; ctx.lineWidth=1.5; ctx.stroke();
+
+    // Label
     ctx.save();
-    ctx.translate(cx,cy); ctx.rotate(startA+ARC/2);
+    ctx.translate(cx,cy); ctx.rotate(sa+ARC/2);
     ctx.textAlign='right'; ctx.textBaseline='middle';
-    const fs=Math.max(13,Math.min(18,r*0.085));
-    ctx.font=`800 ${fs}px 'Baloo Da 2', cursive`;
-    ctx.fillStyle='#FFFFFF'; ctx.shadowColor='rgba(0,0,0,0.8)'; ctx.shadowBlur=5;
-    ctx.fillText('৳'+seg.label, r*0.78, 0);
+    const fs = Math.max(12, Math.min(17, r*.083));
+    ctx.font=`800 ${fs}px 'Baloo Da 2',cursive`;
+    ctx.fillStyle='#fff8e1';
+    ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=5;
+    ctx.fillText('৳'+seg.label, r*.79, 0);
     ctx.restore();
   }
-  // outer ring
+
+  // Outer gold ring
   ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
   ctx.strokeStyle='#f0c040'; ctx.lineWidth=4; ctx.stroke();
-  // hub bg
+
+  // Hub circle
   ctx.beginPath(); ctx.arc(cx,cy,inner+2,0,2*Math.PI);
   ctx.fillStyle='#083322'; ctx.fill();
   ctx.strokeStyle='#f0c040'; ctx.lineWidth=3; ctx.stroke();
@@ -465,239 +472,350 @@ function drawWheel(rotation){
 drawWheel(0);
 
 // ─────────────────────────────────────────────
-//  ONE-AT-A-TIME LOCK (via localStorage)
-//  Works across tabs on the same device/browser.
-//  For a real multi-device setup you'd need a server,
-//  but localStorage covers shared-screen scenarios.
+//  LOCK — one spin per session, cross-tab safe
 // ─────────────────────────────────────────────
-const LOCK_KEY     = 'eid_spin_lock';      // who is currently spinning
-const LOCK_TTL     = 12000;               // auto-expire stale lock after 12s
-const SESSION_KEY  = 'eid_session_' + Math.random().toString(36).slice(2); // unique tab ID
+const LOCK_KEY   = 'eid_spin_lock_v3';
+const LOCK_TTL   = 12000;
+const SESSION_ID = 'eid_s_'+Math.random().toString(36).slice(2);
+let myName = '';
 
-let myName = '';   // set after name modal
-
-// Read lock state from localStorage
-function getLock() {
-  try {
-    const raw = localStorage.getItem(LOCK_KEY);
-    if (!raw) return null;
-    const obj = JSON.parse(raw);
-    // Auto-expire stale locks (e.g. tab crashed)
-    if (Date.now() - obj.ts > LOCK_TTL) { localStorage.removeItem(LOCK_KEY); return null; }
-    return obj; // { name, session, ts }
-  } catch(e) { return null; }
+function getLock(){
+  try{
+    const raw=localStorage.getItem(LOCK_KEY); if(!raw) return null;
+    const o=JSON.parse(raw);
+    if(Date.now()-o.ts>LOCK_TTL){ localStorage.removeItem(LOCK_KEY); return null; }
+    return o;
+  }catch(e){ return null; }
+}
+function acquireLock(){
+  if(getLock()) return false;
+  const o={name:myName,session:SESSION_ID,ts:Date.now()};
+  localStorage.setItem(LOCK_KEY,JSON.stringify(o));
+  const c=getLock(); return c&&c.session===SESSION_ID;
+}
+function releaseLock(){
+  const l=getLock(); if(l&&l.session===SESSION_ID) localStorage.removeItem(LOCK_KEY);
+}
+function refreshLock(){
+  const l=getLock(); if(l&&l.session===SESSION_ID){l.ts=Date.now();localStorage.setItem(LOCK_KEY,JSON.stringify(l));}
 }
 
-// Acquire lock — returns true if successful
-function acquireLock() {
-  if (getLock()) return false; // someone else holds it
-  const obj = { name: myName, session: SESSION_KEY, ts: Date.now() };
-  localStorage.setItem(LOCK_KEY, JSON.stringify(obj));
-  // Double-check (race guard)
-  const check = getLock();
-  return check && check.session === SESSION_KEY;
-}
-
-// Release our own lock
-function releaseLock() {
-  const lock = getLock();
-  if (lock && lock.session === SESSION_KEY) localStorage.removeItem(LOCK_KEY);
-}
-
-// Refresh our lock timestamp while spinning (keep-alive)
-function refreshLock() {
-  const lock = getLock();
-  if (lock && lock.session === SESSION_KEY) {
-    lock.ts = Date.now();
-    localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
-  }
-}
-
-// Poll: show/hide lock overlay for other tabs
-function checkLockStatus() {
-  const lock = getLock();
-  const overlay = document.getElementById('lockOverlay');
-  const btn = document.getElementById('spinBtn');
-
-  if (lock && lock.session !== SESSION_KEY) {
-    // Someone else is spinning
-    overlay.classList.add('visible');
-    btn.disabled = true;
-    document.getElementById('lockMsg').textContent =
-      `"${lock.name}" এখন স্পিন করছে… একটু অপেক্ষা করুন। 🎡`;
+function checkLock(){
+  const l=getLock();
+  const ov=document.getElementById('lockOverlay');
+  const btn=document.getElementById('spinBtn');
+  if(l&&l.session!==SESSION_ID){
+    ov.classList.add('visible'); btn.disabled=true;
+    document.getElementById('lockMsg').textContent=`"${l.name}" এখন স্পিন করছে… একটু অপেক্ষা করুন 🎡`;
   } else {
-    overlay.classList.remove('visible');
-    // Never re-enable if this person already spun once
-    if (!spinning && !hasSpun) btn.disabled = false;
+    ov.classList.remove('visible');
+    if(!spinning && !hasSpun) btn.disabled=false;
   }
 }
-
-// Poll every 500ms
-setInterval(checkLockStatus, 500);
-
-// Also listen for storage events (other tabs)
-window.addEventListener('storage', checkLockStatus);
-
-// Clean up lock if tab closes mid-spin
-window.addEventListener('beforeunload', releaseLock);
+setInterval(checkLock,500);
+window.addEventListener('storage',checkLock);
+window.addEventListener('beforeunload',releaseLock);
 
 // ─────────────────────────────────────────────
 //  NAME MODAL
 // ─────────────────────────────────────────────
-function submitName() {
-  const input = document.getElementById('nameInput');
-  const name = input.value.trim();
-  if (!name) { input.focus(); input.style.borderColor='#ff5722'; return; }
-  myName = name;
+function submitName(){
+  const inp=document.getElementById('nameInput');
+  const n=inp.value.trim();
+  if(!n){ inp.focus(); inp.style.borderColor='#c0392b'; return; }
+  myName=n;
   document.getElementById('nameModal').classList.remove('visible');
-  document.getElementById('playerName').textContent = name;
+  document.getElementById('playerName').textContent=n;
   document.getElementById('playerBadge').classList.add('visible');
-  checkLockStatus(); // re-evaluate button state now that we have a name
+  checkLock();
 }
-// Allow Enter key in name input
-document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') submitName(); });
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitName();});
 
 // ─────────────────────────────────────────────
-//  SPIN
+//  SPIN — with FAKE-OUT feature!
+//
+//  50% chance of a fake-out:
+//  Phase 1: spin fast and decelerate near the 1000 segment
+//  Phase 2: FREEZE for 1.2s — suspense banner pops up
+//  Phase 3: wheel "slips" and zooms to the real (small) winner
 // ─────────────────────────────────────────────
 function spin(){
-  if (spinning || hasSpun) return;
-  if (!myName) { document.getElementById('nameModal').classList.add('visible'); return; }
+  if(spinning || hasSpun) return;
+  if(!myName){ document.getElementById('nameModal').classList.add('visible'); return; }
+  if(!acquireLock()){ checkLock(); return; }
 
-  // Try to acquire the global lock
-  if (!acquireLock()) {
-    checkLockStatus(); // show overlay immediately
-    return;
+  spinning=true;
+  document.getElementById('spinBtn').disabled=true;
+  document.getElementById('resultAmount').textContent='...';
+  document.getElementById('resultSub').textContent='ঘুরছে… 🎡';
+  document.getElementById('resultBox').className='result-box';
+
+  const wi=weightedRandom(), winner=segments[wi];
+  const ka=setInterval(refreshLock,2000);
+
+  // Decide fake-out: 50% chance, but only when real winner is small (≤10 Tk)
+  const doFakeout = winner.value <= 10 && Math.random() < 0.5;
+
+  // Index of ১০০০ segment (last one, index 14)
+  const fakeIndex = segments.findIndex(s => s.label === '1000');
+
+  if(doFakeout){
+    runFakeoutSpin(wi, winner, fakeIndex, ka);
+  } else {
+    runNormalSpin(wi, winner, ka);
   }
+}
 
-  spinning = true;
-  document.getElementById('spinBtn').disabled = true;
-  const box = document.getElementById('resultBox');
-  box.className = 'result-box';
-  box.innerHTML = '<span class="result-placeholder">ঘুরছে… 🎡</span>';
+// ── Normal spin (no fake-out) ──────────────────
+function runNormalSpin(wi, winner, ka){
+  const extra=Math.floor(Math.random()*4)+5;
+  const target=-Math.PI/2 - wi*ARC - ARC/2;
+  const jitter=(Math.random()-.5)*ARC*.6;
+  const finalAngle=target+jitter+extra*2*Math.PI;
+  const startAngle=currentAngle, delta=finalAngle-startAngle;
+  const dur=4000+Math.random()*1000, t0=performance.now();
 
-  const wi = weightedRandom(), winner = segments[wi];
-  const extra = Math.floor(Math.random()*4)+5;
-  const target = -Math.PI/2 - wi*ARC - ARC/2;
-  const jitter = (Math.random()-0.5)*ARC*0.6;
-  const finalAngle = target + jitter + extra*2*Math.PI;
-  const startAngle = currentAngle, totalDelta = finalAngle - startAngle;
-  const duration = 4000 + Math.random()*1500, startTime = performance.now();
-
-  // Keep-alive: refresh lock every 2s while spinning
-  const keepAlive = setInterval(refreshLock, 2000);
-
-  playTickSound();
-
+  playTick();
   function animate(now){
-    const elapsed = now - startTime, progress = Math.min(elapsed/duration, 1);
-    const ease = 1 - Math.pow(1-progress, 3);
-    currentAngle = startAngle + totalDelta*ease;
+    const el=now-t0, p=Math.min(el/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    currentAngle=startAngle+delta*ease;
     drawWheel(currentAngle);
-    const speed = Math.abs(totalDelta*(1-progress)/duration);
-    if(speed>0.002 && Math.floor(elapsed/(25+200*progress))>Math.floor((elapsed-16)/(25+200*progress))) playTickSound();
-    if(progress < 1){
-      requestAnimationFrame(animate);
-    } else {
-      currentAngle = finalAngle; drawWheel(currentAngle);
-      spinning = false;
-      hasSpun = true; // mark this session as done
-      clearInterval(keepAlive);
-      releaseLock();
-
-      spinCount++; totalSalami += winner.value;
-      document.getElementById('spinTotal').textContent = spinCount;
-      document.getElementById('totalTk').textContent = '৳' + totalSalami.toLocaleString();
-      showResult(winner); addHistory(winner);
-
-      // 🔒 Permanently block this person — one spin only
-      const btn = document.getElementById('spinBtn');
-      btn.disabled = true;
-      btn.textContent = '✅ আপনি ইতিমধ্যে স্পিন করেছেন!';
-    }
+    const spd=Math.abs(delta*(1-p)/dur);
+    if(spd>.002&&Math.floor(el/(25+200*p))>Math.floor((el-16)/(25+200*p))) playTick();
+    if(p<1){ requestAnimationFrame(animate); }
+    else{ finishSpin(winner, ka); }
   }
   requestAnimationFrame(animate);
 }
 
-// ─────────────────────────────────────────────
-//  RESULT
-// ─────────────────────────────────────────────
-function showResult(winner){
-  const isBig=winner.value>=15;
-  const msgs={
-    small:["ঈদ মোবারক! 🌙","সালামি পেয়েছ! 🎁","আলহামদুলিল্লাহ! 🤲","মাশাআল্লাহ! ✨"],
-    big:  ["🎉 বিশাল সালামি! 🎉","🏆 মহা ভাগ্যবান! 🏆","🌟 অসাধারণ! 🌟","🎊 জ্যাকপট! 🎊"]
-  };
-  const msg=msgs[isBig?'big':'small'][Math.floor(Math.random()*4)];
-  const box=document.getElementById('resultBox');
-  box.className='result-box'+(isBig?' big-win':'');
-  box.innerHTML=`
-    <div class="result-label">তোমার সালামি</div>
-    <div class="result-amount celebrate">৳${winner.label}</div>
-    <div class="result-sub">${msg}</div>`;
-  if(isBig){launchConfetti();playWinSound();}else{playSmallWinSound();}
+// ── Fake-out spin (3 phases) ───────────────────
+function runFakeoutSpin(wi, winner, fakeIndex, ka){
+  // PHASE 1 — spin and land near the 1000 segment
+  const extra = 5 + Math.floor(Math.random()*3);
+  // Point right at centre of 1000 segment, with tiny jitter so it "almost" hits it
+  const fakeTarget = -Math.PI/2 - fakeIndex*ARC - ARC/2;
+  const fakeJitter = (Math.random()*.3 + .05) * (Math.random()<.5?1:-1) * ARC; // near edge but not past
+  const phase1End  = fakeTarget + fakeJitter + extra*2*Math.PI;
+  const p1Start    = currentAngle, p1Delta = phase1End - p1Start;
+  const p1Dur      = 3800, p1t0 = performance.now();
+
+  playTick();
+
+  function phase1(now){
+    const el=now-p1t0, p=Math.min(el/p1Dur,1);
+    // Ease out aggressively — almost stops near end
+    const ease = 1 - Math.pow(1-p, 4);
+    currentAngle = p1Start + p1Delta*ease;
+    drawWheel(currentAngle);
+    const spd=Math.abs(p1Delta*(1-p)/p1Dur);
+    if(spd>.002&&Math.floor(el/(25+200*p))>Math.floor((el-16)/(25+200*p))) playTick();
+
+    if(p<1){ requestAnimationFrame(phase1); }
+    else {
+      // PHASE 2 — freeze! show suspense banner
+      currentAngle = phase1End;
+      drawWheel(currentAngle);
+      showFakeoutBanner();
+
+      setTimeout(()=>{
+        hideFakeoutBanner();
+        // Shake the wheel!
+        const wrap = document.querySelector('.wheel-wrap');
+        wrap.classList.add('shaking');
+        setTimeout(()=> wrap.classList.remove('shaking'), 600);
+
+        // PHASE 3 — slip and fly to real winner
+        setTimeout(()=> phase3(), 350);
+      }, 1300);
+    }
+  }
+  requestAnimationFrame(phase1);
+
+  function phase3(){
+    // Spin forward 1.5–3 extra rotations to land on real winner
+    const slipExtra = 1.5 + Math.random()*1.5;
+    const realTarget = -Math.PI/2 - wi*ARC - ARC/2;
+    const jitter = (Math.random()-.5)*ARC*.5;
+    // Compute a forward-only angle from current position
+    let p3End = realTarget + jitter + Math.ceil(slipExtra)*2*Math.PI;
+    // Make sure we always go forward
+    while(p3End <= currentAngle) p3End += 2*Math.PI;
+    const p3Start=currentAngle, p3Delta=p3End-p3Start;
+    const p3Dur=1800, p3t0=performance.now();
+
+    // Frantic ticks at start of phase 3
+    playTick(); playTick();
+
+    function phase3Anim(now){
+      const el=now-p3t0, p=Math.min(el/p3Dur,1);
+      // Ease-in then ease-out: fast start, gentle landing
+      const ease = p<.4 ? 2*p*p : 1-Math.pow(-2*p+2,3)/2;
+      currentAngle = p3Start + p3Delta*ease;
+      drawWheel(currentAngle);
+      const spd=Math.abs(p3Delta*(1-p)/p3Dur);
+      if(spd>.001&&Math.floor(el/(30+300*p))>Math.floor((el-16)/(30+300*p))) playTick();
+      if(p<1){ requestAnimationFrame(phase3Anim); }
+      else   { finishSpin(winner, ka); }
+    }
+    requestAnimationFrame(phase3Anim);
+  }
+}
+
+// ── Shared finish ──────────────────────────────
+function finishSpin(winner, ka){
+  drawWheel(currentAngle);
+  spinning=false; hasSpun=true;
+  clearInterval(ka); releaseLock();
+  spinCount++; totalSalami+=winner.value;
+  showResult(winner);
+  const btn=document.getElementById('spinBtn');
+  btn.disabled=true;
+  btn.textContent='✅ আপনি ইতিমধ্যে স্পিন করেছেন!';
+}
+
+// ── Fake-out banner helpers ────────────────────
+function showFakeoutBanner(){
+  // Pick a random suspense message
+  const msgs = [
+    { emoji:'😱', title:'১০০০ টাকা?!',    sub:'নাকি না…? 👀' },
+    { emoji:'🤑', title:'জ্যাকপট নাকি?!', sub:'আস্তে আস্তে… 😬' },
+    { emoji:'😳', title:'এত টাকা?!',       sub:'সত্যি হবে কি?? 🫣' },
+    { emoji:'🎰', title:'১০০০ আসছে…?',     sub:'আল্লাহ মালুম! 😂' },
+  ];
+  const m = msgs[Math.floor(Math.random()*msgs.length)];
+  const banner = document.getElementById('fakeoutBanner');
+  banner.querySelector('.fakeout-emoji').textContent = m.emoji;
+  banner.querySelector('.fakeout-text').textContent  = m.title;
+  banner.querySelector('.fakeout-sub').textContent   = m.sub;
+  banner.className = 'fakeout-banner show';
+  playFakeoutSound();
+}
+function hideFakeoutBanner(){
+  const banner = document.getElementById('fakeoutBanner');
+  banner.className = 'fakeout-banner hide';
+  setTimeout(()=>{ banner.className='fakeout-banner'; }, 280);
 }
 
 // ─────────────────────────────────────────────
-//  HISTORY CHIPS
+//  SHOW RESULT
 // ─────────────────────────────────────────────
-function addHistory(winner){
-  history.unshift(winner);
-  if(history.length>12) history.pop();
+function showResult(winner){
+  const big=winner.value>=15;
+  const msgs={
+    small:["ঈদ মোবারক! 🌙","সালামি পেলেন! 🎁","আলহামদুলিল্লাহ! 🤲","মাশাআল্লাহ! ✨"],
+    big:  ["🎉 বিশাল সালামি!","🏆 মহা ভাগ্যবান!","🌟 অসাধারণ!","🎊 জ্যাকপট!"]
+  };
+  const msg=msgs[big?'big':'small'][Math.floor(Math.random()*4)];
+
+  const amtEl=document.getElementById('resultAmount');
+  amtEl.textContent='৳'+winner.label;
+  amtEl.classList.remove('celebrate');
+  void amtEl.offsetWidth;
+  amtEl.classList.add('celebrate');
+  document.getElementById('resultSub').textContent=msg;
+  document.getElementById('resultBox').className='result-box'+(big?' big-win':'');
+
+  // Update history
+  const section=document.getElementById('historySection');
+  section.style.display='block';
   const list=document.getElementById('historyList');
-  list.innerHTML='';
-  history.forEach(w=>{
-    const chip=document.createElement('span');
-    chip.className='history-chip'+(w.value>=15?' rare':'');
-    chip.textContent='৳'+w.label;
-    list.appendChild(chip);
-  });
+  const chip=document.createElement('div');
+  chip.className='history-chip'+(big?' rare':'');
+  chip.textContent='৳'+winner.label;
+  list.prepend(chip);
+  if(list.children.length>12) list.lastChild.remove();
+
+  document.getElementById('spinTotal').textContent=spinCount;
+  document.getElementById('totalAmount').textContent='৳'+totalSalami.toLocaleString();
+
+  if(big){ launchConfetti(); playWin(); }
+  else   { playSmallWin(); }
 }
 
 // ─────────────────────────────────────────────
 //  AUDIO
 // ─────────────────────────────────────────────
-let audioCtx=null;
-function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
-function playTickSound(){try{const a=getAudioCtx(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=600+Math.random()*200;o.type='triangle';g.gain.setValueAtTime(0.07,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.05);o.start(a.currentTime);o.stop(a.currentTime+0.05);}catch(e){}}
-function playSmallWinSound(){try{const a=getAudioCtx();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*0.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.15,t+0.04);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3);});}catch(e){}}
-function playWinSound(){try{const a=getAudioCtx();[523,659,784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*0.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.05);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.start(t);o.stop(t+0.4);});}catch(e){}}
+let aCtx=null;
+function getACtx(){ if(!aCtx) aCtx=new(window.AudioContext||window.webkitAudioContext)(); return aCtx; }
+function playTick(){try{const a=getACtx(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=650+Math.random()*200;o.type='triangle';g.gain.setValueAtTime(.07,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.05);o.start(a.currentTime);o.stop(a.currentTime+.05);}catch(e){}}
+function playSmallWin(){try{const a=getACtx();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3);});}catch(e){}}
+function playWin(){try{const a=getACtx();[523,659,784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4);});}catch(e){}}
+
+// Dramatic suspense sound for fake-out moment
+function playFakeoutSound(){
+  try{
+    const a=getACtx();
+    // Rising tension sting — low rumble then high stab
+    [110,220,440,880].forEach((f,i)=>{
+      const o=a.createOscillator(), g=a.createGain();
+      o.connect(g); g.connect(a.destination);
+      o.frequency.value=f; o.type='sawtooth';
+      const t=a.currentTime+i*.08;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.12,t+.06);
+      g.gain.exponentialRampToValueAtTime(.001,t+.35);
+      o.start(t); o.stop(t+.4);
+    });
+    // High "sting" at end
+    const o2=a.createOscillator(), g2=a.createGain();
+    o2.connect(g2); g2.connect(a.destination);
+    o2.frequency.value=1200; o2.type='sine';
+    const ts=a.currentTime+.32;
+    g2.gain.setValueAtTime(0,ts);
+    g2.gain.linearRampToValueAtTime(.18,ts+.04);
+    g2.gain.exponentialRampToValueAtTime(.001,ts+.3);
+    o2.start(ts); o2.stop(ts+.35);
+  }catch(e){}
+}
 
 // ─────────────────────────────────────────────
 //  CONFETTI
 // ─────────────────────────────────────────────
-const confCanvas=document.getElementById('confetti-canvas');
-const confCtx=confCanvas.getContext('2d');
-let confettiParts=[],confettiRunning=false;
+const cc=document.getElementById('confetti-canvas');
+const cx2=cc.getContext('2d');
+let cparts=[],crun=false;
 function launchConfetti(){
-  confCanvas.width=window.innerWidth;confCanvas.height=window.innerHeight;
-  const colors=['#f0c040','#FF5722','#4CAF50','#2196F3','#E91E63','#9C27B0','#FF9800','#00BCD4'];
-  confettiParts=[];
-  for(let i=0;i<200;i++) confettiParts.push({x:Math.random()*confCanvas.width,y:-20-Math.random()*100,w:6+Math.random()*8,h:10+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,vx:(Math.random()-0.5)*5,vy:2+Math.random()*4,vr:(Math.random()-0.5)*8,alpha:1});
-  if(!confettiRunning){confettiRunning=true;animateConfetti();}
+  cc.width=innerWidth; cc.height=innerHeight;
+  const cols=['#f0c040','#e8a800','#2d9e5f','#c0392b','#fff8e1','#f39c12','#3498db','#9b59b6'];
+  cparts=[];
+  for(let i=0;i<200;i++) cparts.push({
+    x:Math.random()*cc.width, y:-20-Math.random()*100,
+    w:5+Math.random()*8, h:9+Math.random()*6,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    rot:Math.random()*360, vx:(Math.random()-.5)*5,
+    vy:2+Math.random()*4, vr:(Math.random()-.5)*8, a:1
+  });
+  if(!crun){crun=true;animConf();}
 }
-function animateConfetti(){
-  confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
-  confettiParts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;if(p.y>confCanvas.height*0.7)p.alpha-=0.02;if(p.alpha<=0)return;confCtx.save();confCtx.globalAlpha=p.alpha;confCtx.translate(p.x,p.y);confCtx.rotate(p.rot*Math.PI/180);confCtx.fillStyle=p.color;confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);confCtx.restore();});
-  confettiParts=confettiParts.filter(p=>p.alpha>0);
-  if(confettiParts.length>0) requestAnimationFrame(animateConfetti);
-  else{confettiRunning=false;confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);}
+function animConf(){
+  cx2.clearRect(0,0,cc.width,cc.height);
+  cparts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    if(p.y>cc.height*.7) p.a-=.02;
+    if(p.a<=0) return;
+    cx2.save();cx2.globalAlpha=p.a;cx2.translate(p.x,p.y);cx2.rotate(p.rot*Math.PI/180);
+    cx2.fillStyle=p.color;cx2.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx2.restore();
+  });
+  cparts=cparts.filter(p=>p.a>0);
+  if(cparts.length) requestAnimationFrame(animConf);
+  else{crun=false;cx2.clearRect(0,0,cc.width,cc.height);}
 }
 
 // ─────────────────────────────────────────────
 //  STARS
 // ─────────────────────────────────────────────
-(function(){
+(()=>{
   const c=document.getElementById('stars');
-  for(let i=0;i<100;i++){
-    const s=document.createElement('div');s.className='star';
-    const sz=1+Math.random()*2.2;
-    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${1.5+Math.random()*3}s;animation-delay:${-Math.random()*3}s;`;
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=1+Math.random()*2.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;
     c.appendChild(s);
   }
 })();
 
-window.addEventListener('resize',()=>{if(confettiRunning){confCanvas.width=window.innerWidth;confCanvas.height=window.innerHeight;}});
+window.addEventListener('resize',()=>{ if(crun){cc.width=innerWidth;cc.height=innerHeight;} });
 </script>
 </body>
 </html>
