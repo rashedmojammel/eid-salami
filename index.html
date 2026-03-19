@@ -4,722 +4,700 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🌙 Eid Salami Lucky Draw</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Da+2:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #FFD700;
-    --deep-gold: #B8860B;
-    --emerald: #00695C;
-    --deep-emerald: #004D40;
-    --ruby: #C62828;
-    --cream: #FFF8E1;
-    --night: #0A1628;
-    --star: #FFF59D;
+    --gold: #f0c040;
+    --gold2: #e8a800;
+    --deep-green: #0d4a2e;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     min-height: 100vh;
-    background: var(--night);
-    font-family: 'Baloo 2', cursive;
+    background: var(--deep-green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo Da 2', cursive;
     overflow-x: hidden;
     position: relative;
+    padding: 24px 12px;
   }
 
-  /* Starfield background */
-  .stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
+  /* ── Starfield ── */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .star {
-    position: absolute;
-    background: var(--star);
-    border-radius: 50%;
-    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    position: absolute; background: var(--gold); border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
   }
   @keyframes twinkle {
-    from { opacity: 0.1; transform: scale(0.8); }
-    to   { opacity: 1;   transform: scale(1.2); }
+    from { opacity: 0.15; transform: scale(0.7); }
+    to   { opacity: 1;    transform: scale(1.3); }
   }
 
-  /* Crescent moon decoration */
-  .crescent {
-    position: fixed;
-    top: 20px; right: 40px;
-    width: 70px; height: 70px;
-    z-index: 1;
-    filter: drop-shadow(0 0 16px #FFD70088);
+  /* ── Floating moon ── */
+  .moon {
+    position: fixed; top: 18px; right: 36px;
+    width: 66px; height: 66px; z-index: 1;
+    filter: drop-shadow(0 0 14px #f0c04088);
+    animation: floatMoon 4s ease-in-out infinite;
+  }
+  @keyframes floatMoon {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
   }
 
-  .page {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 16px 48px;
-    min-height: 100vh;
-  }
-
-  /* Header */
-  .header {
+  /* ── Main card ── */
+  .card {
+    position: relative; z-index: 10;
+    background: linear-gradient(160deg, #1a6b3e 0%, #0d4a2e 60%, #083322 100%);
+    border: 3px solid var(--gold);
+    border-radius: 28px;
+    padding: 28px 28px 26px;
+    width: 430px;
+    max-width: 100%;
+    box-shadow: 0 0 60px rgba(240,192,64,0.2), 0 20px 60px rgba(0,0,0,0.5);
     text-align: center;
-    margin-bottom: 24px;
   }
-  .header h1 {
+
+  .ornament { color: var(--gold); font-size: 1.5rem; letter-spacing: 6px; margin-bottom: 2px; }
+
+  h1 {
     font-family: 'Amiri', serif;
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    color: var(--gold);
-    text-shadow: 0 0 30px #FFD70066, 0 2px 0 #B8860B;
-    letter-spacing: 2px;
-    line-height: 1.1;
+    color: var(--gold); font-size: 1.9rem; line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
   }
-  .header p {
-    color: #A5D6A7;
-    font-size: 1rem;
-    margin-top: 6px;
-    letter-spacing: 1px;
-  }
-  .eid-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #FFD700, #FF8F00);
-    color: #0A1628;
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 3px 14px;
-    border-radius: 20px;
-    margin-bottom: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+  h1 span {
+    display: block; font-family: 'Baloo Da 2', cursive;
+    font-size: 0.82rem; font-weight: 600; color: #a8dbb5;
+    letter-spacing: 3px; text-transform: uppercase; margin-top: 2px;
   }
 
-  /* Wheel container */
-  .wheel-wrapper {
+  .divider {
+    display: flex; align-items: center; gap: 10px; margin: 14px 0;
+  }
+  .divider::before,.divider::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-icon { color: var(--gold); font-size: 1rem; }
+
+  /* ── Wheel wrap ── */
+  .wheel-wrap {
     position: relative;
-    width: min(480px, 90vw);
-    aspect-ratio: 1;
-    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    width: 330px; height: 330px;
   }
 
-  /* Pointer arrow */
   .pointer {
-    position: absolute;
-    top: -22px;
-    left: 50%;
+    position: absolute; top: -18px; left: 50%;
     transform: translateX(-50%);
-    z-index: 10;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+    z-index: 20;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
   }
-  .pointer svg {
-    width: 48px; height: 48px;
-  }
+  .pointer svg { width: 38px; height: 38px; }
 
   canvas#wheel {
-    width: 100%;
-    height: 100%;
     border-radius: 50%;
     box-shadow:
-      0 0 0 6px #FFD700,
-      0 0 0 12px #B8860B,
-      0 0 60px #FFD70055,
-      0 10px 40px rgba(0,0,0,0.7);
+      0 0 0 5px var(--gold),
+      0 0 0 10px #7a5c00,
+      0 0 40px rgba(240,192,64,0.3),
+      0 8px 30px rgba(0,0,0,0.6);
     display: block;
+    width: 330px; height: 330px;
   }
 
-  /* Center hub */
   .hub {
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 54px; height: 54px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #FFF59D, #FFD700 60%, #B8860B);
-    border: 4px solid #0A1628;
-    box-shadow: 0 0 20px #FFD70088, inset 0 2px 4px rgba(255,255,255,0.5);
-    z-index: 5;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffe082, #e8a800);
+    border: 3px solid #fff8e1;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.5);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem;
-    cursor: pointer;
-    transition: transform 0.2s;
+    font-size: 1.6rem; z-index: 15;
   }
-  .hub:hover { transform: translate(-50%, -50%) scale(1.1); }
 
-  /* Spin button */
-  .spin-btn {
-    margin-top: 24px;
-    position: relative;
-    background: linear-gradient(135deg, #FFD700 0%, #FF8F00 50%, #E65100 100%);
-    color: #0A1628;
-    border: none;
-    padding: 16px 56px;
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.4rem;
-    font-weight: 800;
-    border-radius: 60px;
-    cursor: pointer;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    box-shadow: 0 6px 30px #FFD70066, 0 2px 0 #B8860B;
-    transition: transform 0.15s, box-shadow 0.15s, opacity 0.3s;
-    overflow: hidden;
+  /* ── Result box ── */
+  .result-box {
+    background: rgba(0,0,0,0.3);
+    border: 2px solid rgba(240,192,64,0.4);
+    border-radius: 16px; padding: 14px 20px; margin-bottom: 18px;
+    min-height: 82px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: border-color 0.3s;
   }
-  .spin-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -60%;
-    width: 50%; height: 100%;
-    background: rgba(255,255,255,0.35);
-    transform: skewX(-20deg);
-    transition: left 0.4s;
+  .result-box.big-win {
+    border-color: #ff9800;
+    animation: resultGlow 1s ease-in-out infinite alternate;
   }
-  .spin-btn:hover::before { left: 120%; }
-  .spin-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 40px #FFD70099; }
-  .spin-btn:active:not(:disabled) { transform: translateY(0); }
-  .spin-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-
-  /* Result display */
-  .result-area {
-    margin-top: 28px;
-    min-height: 120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  .result-card {
-    background: linear-gradient(135deg, #1B2A1B 0%, #0D2218 100%);
-    border: 2px solid var(--gold);
-    border-radius: 20px;
-    padding: 20px 40px;
-    text-align: center;
-    box-shadow: 0 0 40px #FFD70033, inset 0 1px 0 rgba(255,215,0,0.2);
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    min-width: 280px;
-  }
-  @keyframes popIn {
-    from { transform: scale(0.6); opacity: 0; }
-    to   { transform: scale(1);   opacity: 1; }
+  @keyframes resultGlow {
+    from { box-shadow: 0 0 20px #ff980033; }
+    to   { box-shadow: 0 0 50px #ff9800aa, 0 0 80px #f0c04044; }
   }
   .result-label {
-    color: #A5D6A7;
-    font-size: 0.85rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
+    color: #a8dbb5; font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 3px;
   }
   .result-amount {
-    font-family: 'Amiri', serif;
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 700;
-    color: var(--gold);
-    text-shadow: 0 0 30px #FFD70088;
-    line-height: 1;
+    font-size: 2.6rem; font-weight: 800; color: var(--gold);
+    text-shadow: 0 0 20px rgba(240,192,64,0.6); line-height: 1;
   }
-  .result-taka { font-size: 1.8rem; color: #FFD700; }
-  .result-msg {
-    margin-top: 8px;
-    font-size: 1rem;
-    color: #C8E6C9;
+  .result-amount.celebrate { animation: pop 0.5s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes pop {
+    0%  { transform: scale(1); }
+    40% { transform: scale(1.45); }
+    70% { transform: scale(0.93); }
+    100%{ transform: scale(1); }
+  }
+  .result-sub { font-size: 0.85rem; color: #c8e6c9; margin-top: 4px; }
+  .result-placeholder { color: rgba(168,219,181,0.4); font-size: 0.85rem; letter-spacing: 1px; }
+
+  /* ── Spin button ── */
+  .spin-btn {
+    width: 100%; padding: 14px;
+    border: none; border-radius: 14px;
+    background: linear-gradient(135deg, #f0c040 0%, #e8a800 100%);
+    color: var(--deep-green);
+    font-family: 'Baloo Da 2', cursive;
+    font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(240,192,64,0.4), 0 2px 6px rgba(0,0,0,0.3);
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .spin-btn::after {
+    content:''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .spin-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(240,192,64,0.5); }
+  .spin-btn:active:not(:disabled) { transform: translateY(0); }
+  .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* ── History ── */
+  .history { margin-top: 18px; text-align: left; }
+  .history-title {
+    color: #a8dbb5; font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 7px;
+  }
+  .history-list { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; }
+  .history-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(240,192,64,0.3);
+    border-radius: 20px; padding: 3px 11px;
+    font-size: 0.8rem; color: var(--gold); font-weight: 600;
+    animation: fadeIn 0.3s ease;
+  }
+  .history-chip.rare { border-color: #ff9800; background: rgba(255,152,0,0.12); color: #ffb74d; }
+  @keyframes fadeIn {
+    from { opacity:0; transform:scale(0.8); }
+    to   { opacity:1; transform:scale(1); }
   }
 
-  /* Big win special styling */
-  .result-card.big-win {
-    border-color: #FF6F00;
-    background: linear-gradient(135deg, #2D1B00 0%, #1A0E00 100%);
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), bigWinGlow 1s ease-in-out infinite alternate;
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid rgba(240,192,64,0.2);
+    color: #c8e6c9; font-size: 0.8rem;
   }
-  @keyframes bigWinGlow {
-    from { box-shadow: 0 0 40px #FF8F0066; }
-    to   { box-shadow: 0 0 80px #FFD700BB, 0 0 120px #FF6F0055; }
-  }
-  .result-card.big-win .result-amount { color: #FF8F00; }
+  .total-row strong { color: var(--gold); font-size: 1rem; }
 
   /* Confetti canvas */
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-  }
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
 
-  /* Ornament lines */
-  .ornament {
-    color: var(--gold);
-    opacity: 0.4;
-    font-size: 1.5rem;
-    letter-spacing: 8px;
-    margin: 4px 0;
+  /* ── Queue / Lock overlay ── */
+  .lock-overlay {
+    display: none;
+    position: absolute; inset: 0; z-index: 30;
+    background: rgba(8,51,34,0.88);
+    border-radius: 26px;
+    backdrop-filter: blur(4px);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
   }
+  .lock-overlay.visible { display: flex; }
+  .lock-icon { font-size: 3rem; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.15);} }
+  .lock-title {
+    font-family: 'Amiri', serif;
+    color: var(--gold); font-size: 1.4rem;
+    text-shadow: 0 0 20px #f0c04066;
+  }
+  .lock-msg { color: #a8dbb5; font-size: 0.85rem; letter-spacing: 1px; text-align: center; padding: 0 20px; }
+  .lock-spinner {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid rgba(240,192,64,0.2);
+    border-top-color: var(--gold);
+    animation: spin-ring 0.8s linear infinite;
+  }
+  @keyframes spin-ring { to { transform: rotate(360deg); } }
 
-  /* Probability hint */
-  .hint {
-    color: #546E7A;
-    font-size: 0.72rem;
-    margin-top: 16px;
+  /* Name entry modal */
+  .name-modal {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7);
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .name-modal.visible { display: flex; }
+  .name-modal-card {
+    background: linear-gradient(160deg, #1a6b3e, #083322);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 32px 28px;
+    width: 340px; max-width: 90vw;
     text-align: center;
-    letter-spacing: 0.5px;
+    box-shadow: 0 0 60px rgba(240,192,64,0.3);
+    animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
   }
+  @keyframes popIn { from{transform:scale(0.7);opacity:0;} to{transform:scale(1);opacity:1;} }
+  .name-modal-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .name-modal-title {
+    font-family: 'Amiri', serif; color: var(--gold);
+    font-size: 1.5rem; margin-bottom: 6px;
+  }
+  .name-modal-sub { color: #a8dbb5; font-size: 0.82rem; margin-bottom: 18px; letter-spacing: 1px; }
+  .name-input {
+    width: 100%; padding: 12px 16px;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid rgba(240,192,64,0.4);
+    border-radius: 12px;
+    color: #fff; font-family: 'Baloo Da 2', cursive; font-size: 1rem;
+    outline: none; margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .name-input:focus { border-color: var(--gold); }
+  .name-input::placeholder { color: rgba(255,255,255,0.3); }
+  .name-submit {
+    width: 100%; padding: 12px;
+    border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #f0c040, #e8a800);
+    color: var(--deep-green);
+    font-family: 'Baloo Da 2', cursive; font-size: 1rem; font-weight: 800;
+    cursor: pointer; letter-spacing: 1px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .name-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,192,64,0.4); }
 
-  /* Spin count */
-  .spin-count {
-    color: #78909C;
-    font-size: 0.8rem;
-    margin-top: 8px;
+  /* Current player badge */
+  .player-badge {
+    display: none;
+    align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(240,192,64,0.35);
+    border-radius: 30px;
+    padding: 5px 14px;
+    margin-bottom: 14px;
+    font-size: 0.82rem; color: #c8e6c9;
   }
-  .spin-count span { color: var(--gold); font-weight: 700; }
+  .player-badge.visible { display: inline-flex; }
+  .player-badge strong { color: var(--gold); }
+  .player-dot { width:8px;height:8px;border-radius:50%;background:#4caf50;animation:pulse 1.4s infinite; }
 </style>
 </head>
 <body>
 
-<!-- Starfield -->
 <div class="stars" id="stars"></div>
 
-<!-- Crescent Moon SVG -->
-<svg class="crescent" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M55 10 A40 40 0 1 0 55 90 A28 28 0 1 1 55 10Z" fill="#FFD700" opacity="0.9"/>
+<!-- Floating Moon -->
+<svg class="moon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M55 10 A40 40 0 1 0 55 90 A28 28 0 1 1 55 10Z" fill="#f0c040" opacity="0.92"/>
 </svg>
 
-<!-- Confetti layer -->
 <canvas id="confetti-canvas"></canvas>
 
-<div class="page">
-  <div class="header">
-    <div class="eid-badge">✨ ঈদ মোবারক ✨</div>
-    <h1>🌙 Eid Salami<br>Lucky Draw</h1>
-    <p>Spin the wheel • Claim your Salami 🎁</p>
+<!-- ════ Name Entry Modal ════ -->
+<div class="name-modal visible" id="nameModal">
+  <div class="name-modal-card">
+    <div class="name-modal-icon">🌙</div>
+    <div class="name-modal-title">আপনার নাম লিখুন</div>
+    <div class="name-modal-sub">ENTER YOUR NAME TO JOIN THE DRAW</div>
+    <input class="name-input" id="nameInput" type="text" placeholder="আপনার নাম…" maxlength="30" autocomplete="off"/>
+    <button class="name-submit" onclick="submitName()">✨ প্রবেশ করুন</button>
+  </div>
+</div>
+
+<!-- ════ CARD ════ -->
+<div class="card">
+
+  <!-- Lock overlay — shown when another person is spinning -->
+  <div class="lock-overlay" id="lockOverlay">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">অপেক্ষা করুন</div>
+    <div class="lock-spinner"></div>
+    <div class="lock-msg" id="lockMsg">অন্য কেউ এখন স্পিন করছে…<br>একটু অপেক্ষা করুন।</div>
   </div>
 
-  <div class="wheel-wrapper">
-    <!-- Arrow pointer -->
+  <div class="ornament">✦ ✦ ✦</div>
+  <h1>🌙 Eid Salami Lucky Draw
+    <span>✨ ঈদ মোবারক ✨</span>
+  </h1>
+
+  <div class="player-badge" id="playerBadge">
+    <span class="player-dot"></span>
+    <span>খেলছেন: <strong id="playerName">—</strong></span>
+  </div>
+
+  <div class="divider"><span class="divider-icon">🎁</span></div>
+
+  <!-- Wheel -->
+  <div class="wheel-wrap">
     <div class="pointer">
       <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="24,4 40,36 24,28 8,36" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
-        <polygon points="24,4 40,36 24,28 8,36" fill="url(#arrowGrad)"/>
         <defs>
-          <linearGradient id="arrowGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFF59D"/>
-            <stop offset="100%" stop-color="#FF8F00"/>
+          <linearGradient id="pGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff176"/>
+            <stop offset="100%" stop-color="#e8a800"/>
           </linearGradient>
         </defs>
+        <polygon points="24,4 40,36 24,28 8,36" fill="url(#pGrad)" stroke="#7a5c00" stroke-width="1.5"/>
       </svg>
     </div>
-
-    <canvas id="wheel"></canvas>
+    <canvas id="wheel" width="660" height="660"></canvas>
     <div class="hub">🌙</div>
   </div>
 
+  <!-- Result -->
+  <div class="result-box" id="resultBox">
+    <span class="result-placeholder">স্পিন করুন এবং আপনার সালামি জিতুন!</span>
+  </div>
+
+  <!-- Spin button -->
   <button class="spin-btn" id="spinBtn" onclick="spin()">🎰 স্পিন করুন!</button>
 
-  <div class="result-area" id="resultArea"></div>
+  <!-- History -->
+  <div class="history">
+    <div class="history-title">সর্বশেষ ফলাফল</div>
+    <div class="history-list" id="historyList">
+      <span style="color:rgba(168,219,181,0.3);font-size:0.8rem;">এখনো কোনো স্পিন নেই…</span>
+    </div>
+    <div class="total-row">
+      <span>মোট স্পিন: <strong id="spinTotal">0</strong></span>
+      <span>মোট সালামি: <strong id="totalTk">৳0</strong></span>
+    </div>
+  </div>
 
-  <div class="spin-count">মোট স্পিন: <span id="spinTotal">0</span></div>
 </div>
 
 <script>
 // ─────────────────────────────────────────────
-//  WHEEL SEGMENTS — value + weight + color
+//  SEGMENTS — label, value, weight, color
+//  Small (1–10 Tk) combined weight ≈ 90%
+//  Rare  (15+ Tk)  combined weight ≈ 10%
 // ─────────────────────────────────────────────
 const segments = [
-  // Small prizes (very common — total weight ~90%)
-  { label: "1",    value: 1,    weight: 18, color: "#2E7D32" },
-  { label: "2",    value: 2,    weight: 18, color: "#1565C0" },
-  { label: "3.5",  value: 3.5,  weight: 12, color: "#6A1B9A" },
-  { label: "5",    value: 5,    weight: 14, color: "#AD1457" },
-  { label: "6",    value: 6,    weight: 8,  color: "#00695C" },
-  { label: "7",    value: 7,    weight: 7,  color: "#558B2F" },
-  { label: "8",    value: 8,    weight: 6,  color: "#0277BD" },
-  { label: "9",    value: 9,    weight: 4,  color: "#4527A0" },
-  { label: "10",   value: 10,   weight: 3,  color: "#B71C1C" },
-  // Rare prizes (total weight ~10%)
-  { label: "15",   value: 15,   weight: 0.1, color: "#E65100" },
-  { label: "50",   value: 50,   weight: 0.1,   color: "#880E4F" },
-  { label: "200",  value: 200,  weight: 0.5, color: "#1A237E" },
-  { label: "500",  value: 500,  weight: 0.2, color: "#BF360C" },
-  { label: "600",  value: 600,  weight: 0.5, color: "#4A148C" },
-  { label: "1000", value: 1000, weight: 0.3, color: "#B71C1C" },
+  { label:"1",    value:1,    weight:18,  color:"#2E7D32" },
+  { label:"2",    value:2,    weight:18,  color:"#1565C0" },
+  { label:"3.5",  value:3.5,  weight:12,  color:"#6A1B9A" },
+  { label:"5",    value:5,    weight:14,  color:"#AD1457" },
+  { label:"6",    value:6,    weight:8,   color:"#00695C" },
+  { label:"7",    value:7,    weight:7,   color:"#558B2F" },
+  { label:"8",    value:8,    weight:6,   color:"#0277BD" },
+  { label:"9",    value:9,    weight:4,   color:"#4527A0" },
+  { label:"10",   value:10,   weight:3,   color:"#B71C1C" },
+  { label:"15",   value:15,   weight:2.5, color:"#E65100" },
+  { label:"50",   value:50,   weight:2,   color:"#880E4F" },
+  { label:"200",  value:200,  weight:1.5, color:"#1A237E" },
+  { label:"500",  value:500,  weight:1.2, color:"#BF360C" },
+  { label:"600",  value:600,  weight:0.5, color:"#4A148C" },
+  { label:"1000", value:1000, weight:0.3, color:"#7B1FA2" },
 ];
 
-// Total weight for probability calculation
-const totalWeight = segments.reduce((s, seg) => s + seg.weight, 0);
+const totalWeight = segments.reduce((s,seg)=>s+seg.weight,0);
+const N   = segments.length;
+const ARC = (2*Math.PI)/N;
 
 // ─────────────────────────────────────────────
-//  WEIGHTED RANDOM SELECTION
-//  Returns the index of the winning segment
+//  WEIGHTED RANDOM — returns winning index
 // ─────────────────────────────────────────────
-function weightedRandom() {
-  let rand = Math.random() * totalWeight;
-  for (let i = 0; i < segments.length; i++) {
-    rand -= segments[i].weight;
-    if (rand <= 0) return i;
-  }
-  return segments.length - 1; // fallback
+function weightedRandom(){
+  let rand=Math.random()*totalWeight;
+  for(let i=0;i<segments.length;i++){rand-=segments[i].weight;if(rand<=0)return i;}
+  return segments.length-1;
 }
 
 // ─────────────────────────────────────────────
-//  CANVAS WHEEL DRAWING
+//  CANVAS DRAW
 // ─────────────────────────────────────────────
-const canvas = document.getElementById('wheel');
-const ctx = canvas.getContext('2d');
-const N = segments.length;
-const ARC = (2 * Math.PI) / N;          // arc per segment
-let currentAngle = 0;                   // current rotation (radians)
-let spinning = false;
-let spinCount = 0;
+const canvas=document.getElementById('wheel');
+const ctx=canvas.getContext('2d');
+let currentAngle=0, spinning=false, spinCount=0, totalSalami=0;
+let hasSpun = false; // 🔒 one spin per session flag
+const history=[];
 
-function resizeCanvas() {
-  const size = canvas.offsetWidth;
-  canvas.width  = size * devicePixelRatio;
-  canvas.height = size * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  drawWheel(currentAngle);
-}
-
-function drawWheel(rotation) {
-  const size  = canvas.offsetWidth;
-  const cx    = size / 2;
-  const cy    = size / 2;
-  const r     = size / 2 - 4;
-  const inner = r * 0.18;   // inner dead-zone radius
-
-  ctx.clearRect(0, 0, size, size);
-
-  for (let i = 0; i < N; i++) {
-    const startAngle = rotation + i * ARC;
-    const endAngle   = startAngle + ARC;
-    const seg        = segments[i];
-
-    // Segment fill
+function drawWheel(rotation){
+  const W=canvas.width, cx=W/2, cy=W/2, r=W/2-6, inner=r*0.17;
+  ctx.clearRect(0,0,W,W);
+  for(let i=0;i<N;i++){
+    const startA=rotation+i*ARC, endA=startA+ARC, seg=segments[i];
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,startA,endA); ctx.closePath();
+    ctx.fillStyle=seg.color; ctx.fill();
+    // depth
+    const grad=ctx.createRadialGradient(cx,cy,inner,cx,cy,r);
+    grad.addColorStop(0,'rgba(255,255,255,0.06)'); grad.addColorStop(1,'rgba(0,0,0,0.28)');
+    ctx.fillStyle=grad; ctx.fill();
+    // divider
     ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, startAngle, endAngle);
-    ctx.closePath();
-    ctx.fillStyle = seg.color;
-    ctx.fill();
-
-    // Subtle gradient overlay for depth
-    const grad = ctx.createRadialGradient(cx, cy, inner, cx, cy, r);
-    grad.addColorStop(0, 'rgba(255,255,255,0.08)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.25)');
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    // Segment border
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, startAngle, endAngle);
-    ctx.closePath();
-    ctx.strokeStyle = '#FFD70066';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Gold divider line
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(startAngle) * inner, cy + Math.sin(startAngle) * inner);
-    ctx.lineTo(cx + Math.cos(startAngle) * r,     cy + Math.sin(startAngle) * r);
-    ctx.strokeStyle = '#FFD700';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Label text
+    ctx.moveTo(cx+Math.cos(startA)*inner,cy+Math.sin(startA)*inner);
+    ctx.lineTo(cx+Math.cos(startA)*r,   cy+Math.sin(startA)*r);
+    ctx.strokeStyle='#f0c04088'; ctx.lineWidth=2; ctx.stroke();
+    // label
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(startAngle + ARC / 2);
-    ctx.textAlign    = 'right';
-    ctx.textBaseline = 'middle';
-
-    const labelR = r * 0.78;
-    const fontSize = Math.max(11, Math.min(16, r * 0.085));
-    ctx.font      = `800 ${fontSize}px 'Baloo 2', cursive`;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.shadowColor  = 'rgba(0,0,0,0.7)';
-    ctx.shadowBlur   = 4;
-
-    ctx.fillText('৳' + seg.label, labelR, 0);
+    ctx.translate(cx,cy); ctx.rotate(startA+ARC/2);
+    ctx.textAlign='right'; ctx.textBaseline='middle';
+    const fs=Math.max(13,Math.min(18,r*0.085));
+    ctx.font=`800 ${fs}px 'Baloo Da 2', cursive`;
+    ctx.fillStyle='#FFFFFF'; ctx.shadowColor='rgba(0,0,0,0.8)'; ctx.shadowBlur=5;
+    ctx.fillText('৳'+seg.label, r*0.78, 0);
     ctx.restore();
   }
+  // outer ring
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle='#f0c040'; ctx.lineWidth=4; ctx.stroke();
+  // hub bg
+  ctx.beginPath(); ctx.arc(cx,cy,inner+2,0,2*Math.PI);
+  ctx.fillStyle='#083322'; ctx.fill();
+  ctx.strokeStyle='#f0c040'; ctx.lineWidth=3; ctx.stroke();
+}
+drawWheel(0);
 
-  // Outer gold ring
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-  ctx.strokeStyle = '#FFD700';
-  ctx.lineWidth = 3;
-  ctx.stroke();
+// ─────────────────────────────────────────────
+//  ONE-AT-A-TIME LOCK (via localStorage)
+//  Works across tabs on the same device/browser.
+//  For a real multi-device setup you'd need a server,
+//  but localStorage covers shared-screen scenarios.
+// ─────────────────────────────────────────────
+const LOCK_KEY     = 'eid_spin_lock';      // who is currently spinning
+const LOCK_TTL     = 12000;               // auto-expire stale lock after 12s
+const SESSION_KEY  = 'eid_session_' + Math.random().toString(36).slice(2); // unique tab ID
 
-  // Inner circle (hub background)
-  ctx.beginPath();
-  ctx.arc(cx, cy, inner + 2, 0, 2 * Math.PI);
-  ctx.fillStyle = '#0A1628';
-  ctx.fill();
-  ctx.strokeStyle = '#FFD700';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+let myName = '';   // set after name modal
+
+// Read lock state from localStorage
+function getLock() {
+  try {
+    const raw = localStorage.getItem(LOCK_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    // Auto-expire stale locks (e.g. tab crashed)
+    if (Date.now() - obj.ts > LOCK_TTL) { localStorage.removeItem(LOCK_KEY); return null; }
+    return obj; // { name, session, ts }
+  } catch(e) { return null; }
 }
 
+// Acquire lock — returns true if successful
+function acquireLock() {
+  if (getLock()) return false; // someone else holds it
+  const obj = { name: myName, session: SESSION_KEY, ts: Date.now() };
+  localStorage.setItem(LOCK_KEY, JSON.stringify(obj));
+  // Double-check (race guard)
+  const check = getLock();
+  return check && check.session === SESSION_KEY;
+}
+
+// Release our own lock
+function releaseLock() {
+  const lock = getLock();
+  if (lock && lock.session === SESSION_KEY) localStorage.removeItem(LOCK_KEY);
+}
+
+// Refresh our lock timestamp while spinning (keep-alive)
+function refreshLock() {
+  const lock = getLock();
+  if (lock && lock.session === SESSION_KEY) {
+    lock.ts = Date.now();
+    localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
+  }
+}
+
+// Poll: show/hide lock overlay for other tabs
+function checkLockStatus() {
+  const lock = getLock();
+  const overlay = document.getElementById('lockOverlay');
+  const btn = document.getElementById('spinBtn');
+
+  if (lock && lock.session !== SESSION_KEY) {
+    // Someone else is spinning
+    overlay.classList.add('visible');
+    btn.disabled = true;
+    document.getElementById('lockMsg').textContent =
+      `"${lock.name}" এখন স্পিন করছে… একটু অপেক্ষা করুন। 🎡`;
+  } else {
+    overlay.classList.remove('visible');
+    // Never re-enable if this person already spun once
+    if (!spinning && !hasSpun) btn.disabled = false;
+  }
+}
+
+// Poll every 500ms
+setInterval(checkLockStatus, 500);
+
+// Also listen for storage events (other tabs)
+window.addEventListener('storage', checkLockStatus);
+
+// Clean up lock if tab closes mid-spin
+window.addEventListener('beforeunload', releaseLock);
+
 // ─────────────────────────────────────────────
-//  SPIN LOGIC
+//  NAME MODAL
 // ─────────────────────────────────────────────
-function spin() {
-  if (spinning) return;
+function submitName() {
+  const input = document.getElementById('nameInput');
+  const name = input.value.trim();
+  if (!name) { input.focus(); input.style.borderColor='#ff5722'; return; }
+  myName = name;
+  document.getElementById('nameModal').classList.remove('visible');
+  document.getElementById('playerName').textContent = name;
+  document.getElementById('playerBadge').classList.add('visible');
+  checkLockStatus(); // re-evaluate button state now that we have a name
+}
+// Allow Enter key in name input
+document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') submitName(); });
+
+// ─────────────────────────────────────────────
+//  SPIN
+// ─────────────────────────────────────────────
+function spin(){
+  if (spinning || hasSpun) return;
+  if (!myName) { document.getElementById('nameModal').classList.add('visible'); return; }
+
+  // Try to acquire the global lock
+  if (!acquireLock()) {
+    checkLockStatus(); // show overlay immediately
+    return;
+  }
 
   spinning = true;
   document.getElementById('spinBtn').disabled = true;
-  document.getElementById('resultArea').innerHTML = '';
+  const box = document.getElementById('resultBox');
+  box.className = 'result-box';
+  box.innerHTML = '<span class="result-placeholder">ঘুরছে… 🎡</span>';
 
-  // Pick winner using weighted random
-  const winnerIndex = weightedRandom();
-  const winner = segments[winnerIndex];
+  const wi = weightedRandom(), winner = segments[wi];
+  const extra = Math.floor(Math.random()*4)+5;
+  const target = -Math.PI/2 - wi*ARC - ARC/2;
+  const jitter = (Math.random()-0.5)*ARC*0.6;
+  const finalAngle = target + jitter + extra*2*Math.PI;
+  const startAngle = currentAngle, totalDelta = finalAngle - startAngle;
+  const duration = 4000 + Math.random()*1500, startTime = performance.now();
 
-  // Each segment starts at: rotation + i * ARC
-  // We want the pointer (top = -π/2) to point to winnerIndex segment center
-  // Segment center angle (unrotated): winnerIndex * ARC + ARC/2
-  // We need: finalRotation + winnerIndex * ARC + ARC/2 = -π/2 + 2πk
-  // So: finalRotation = -π/2 - winnerIndex * ARC - ARC/2
+  // Keep-alive: refresh lock every 2s while spinning
+  const keepAlive = setInterval(refreshLock, 2000);
 
-  const minSpins     = 5;
-  const extraSpins   = Math.floor(Math.random() * 4) + minSpins; // 5–8 full rotations
-  const targetAngle  = -Math.PI / 2 - winnerIndex * ARC - ARC / 2;
-  // Add random jitter within segment (±30% of arc) for realism
-  const jitter = (Math.random() - 0.5) * ARC * 0.6;
-  const finalAngle   = targetAngle + jitter + extraSpins * 2 * Math.PI;
-
-  // Normalize start angle
-  const startAngle   = currentAngle;
-  const totalDelta   = finalAngle - startAngle;
-
-  const duration     = 4000 + Math.random() * 1500; // 4–5.5 seconds
-  const startTime    = performance.now();
-
-  // Play tick sound
   playTickSound();
 
-  function animate(now) {
-    const elapsed  = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-
-    // Ease-out cubic for deceleration
-    const ease     = 1 - Math.pow(1 - progress, 3);
-    currentAngle   = startAngle + totalDelta * ease;
-
+  function animate(now){
+    const elapsed = now - startTime, progress = Math.min(elapsed/duration, 1);
+    const ease = 1 - Math.pow(1-progress, 3);
+    currentAngle = startAngle + totalDelta*ease;
     drawWheel(currentAngle);
-
-    // Tick sound tied to rotation speed
-    const speed = Math.abs(totalDelta * (1 - progress) / duration);
-    if (speed > 0.002 && Math.floor(elapsed / (25 + 200 * progress)) > Math.floor((elapsed - 16) / (25 + 200 * progress))) {
-      playTickSound();
-    }
-
-    if (progress < 1) {
+    const speed = Math.abs(totalDelta*(1-progress)/duration);
+    if(speed>0.002 && Math.floor(elapsed/(25+200*progress))>Math.floor((elapsed-16)/(25+200*progress))) playTickSound();
+    if(progress < 1){
       requestAnimationFrame(animate);
     } else {
-      // Snap to exact angle
-      currentAngle = finalAngle;
-      drawWheel(currentAngle);
+      currentAngle = finalAngle; drawWheel(currentAngle);
       spinning = false;
-      spinCount++;
+      hasSpun = true; // mark this session as done
+      clearInterval(keepAlive);
+      releaseLock();
+
+      spinCount++; totalSalami += winner.value;
       document.getElementById('spinTotal').textContent = spinCount;
-      document.getElementById('spinBtn').disabled = false;
-      showResult(winner);
+      document.getElementById('totalTk').textContent = '৳' + totalSalami.toLocaleString();
+      showResult(winner); addHistory(winner);
+
+      // 🔒 Permanently block this person — one spin only
+      const btn = document.getElementById('spinBtn');
+      btn.disabled = true;
+      btn.textContent = '✅ আপনি ইতিমধ্যে স্পিন করেছেন!';
     }
   }
-
   requestAnimationFrame(animate);
 }
 
 // ─────────────────────────────────────────────
-//  RESULT DISPLAY
+//  RESULT
 // ─────────────────────────────────────────────
-function showResult(winner) {
-  const isBig = winner.value >= 15;
-  const messages = {
-    small: ["ঈদ মোবারক! 🌙", "সালামি পেয়েছ! 🎁", "আলহামদুলিল্লাহ! 🤲", "মাশাআল্লাহ! ✨"],
-    big:   ["🎉 বিশাল সালামি! 🎉", "🏆 মহা ভাগ্যবান! 🏆", "🌟 অসাধারণ! 🌟", "🎊 জ্যাকপট! 🎊"]
+function showResult(winner){
+  const isBig=winner.value>=15;
+  const msgs={
+    small:["ঈদ মোবারক! 🌙","সালামি পেয়েছ! 🎁","আলহামদুলিল্লাহ! 🤲","মাশাআল্লাহ! ✨"],
+    big:  ["🎉 বিশাল সালামি! 🎉","🏆 মহা ভাগ্যবান! 🏆","🌟 অসাধারণ! 🌟","🎊 জ্যাকপট! 🎊"]
   };
-  const msgArr = isBig ? messages.big : messages.small;
-  const msg = msgArr[Math.floor(Math.random() * msgArr.length)];
-
-  const area = document.getElementById('resultArea');
-  area.innerHTML = `
-    <div class="result-card ${isBig ? 'big-win' : ''}">
-      <div class="result-label">তোমার সালামি</div>
-      <div class="result-amount"><span class="result-taka">৳</span>${winner.label}</div>
-      <div class="result-msg">${msg}</div>
-    </div>
-  `;
-
-  // Confetti for wins ≥ 15 Tk
-  if (isBig) {
-    launchConfetti();
-    playWinSound();
-  } else {
-    playSmallWinSound();
-  }
+  const msg=msgs[isBig?'big':'small'][Math.floor(Math.random()*4)];
+  const box=document.getElementById('resultBox');
+  box.className='result-box'+(isBig?' big-win':'');
+  box.innerHTML=`
+    <div class="result-label">তোমার সালামি</div>
+    <div class="result-amount celebrate">৳${winner.label}</div>
+    <div class="result-sub">${msg}</div>`;
+  if(isBig){launchConfetti();playWinSound();}else{playSmallWinSound();}
 }
 
 // ─────────────────────────────────────────────
-//  SOUND EFFECTS (Web Audio API)
+//  HISTORY CHIPS
 // ─────────────────────────────────────────────
-let audioCtx = null;
-
-function getAudioCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  return audioCtx;
-}
-
-function playTickSound() {
-  try {
-    const ctx = getAudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.frequency.value = 600 + Math.random() * 200;
-    osc.type = 'triangle';
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
-    osc.start(ctx.currentTime);
-    osc.stop(ctx.currentTime + 0.05);
-  } catch(e) {}
-}
-
-function playSmallWinSound() {
-  try {
-    const ctx = getAudioCtx();
-    const notes = [523, 659, 784]; // C5 E5 G5
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.frequency.value = freq;
-      osc.type = 'sine';
-      const t = ctx.currentTime + i * 0.12;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.15, t + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-      osc.start(t); osc.stop(t + 0.3);
-    });
-  } catch(e) {}
-}
-
-function playWinSound() {
-  try {
-    const ctx = getAudioCtx();
-    const notes = [523, 659, 784, 1047, 1319];
-    notes.forEach((freq, i) => {
-      const osc  = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.frequency.value = freq;
-      osc.type = 'sine';
-      const t = ctx.currentTime + i * 0.1;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.2, t + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-      osc.start(t); osc.stop(t + 0.4);
-    });
-  } catch(e) {}
-}
-
-// ─────────────────────────────────────────────
-//  CONFETTI EFFECT
-// ─────────────────────────────────────────────
-const confCanvas = document.getElementById('confetti-canvas');
-const confCtx    = confCanvas.getContext('2d');
-let confettiParts = [];
-let confettiRunning = false;
-
-function launchConfetti() {
-  confCanvas.width  = window.innerWidth;
-  confCanvas.height = window.innerHeight;
-
-  const colors = ['#FFD700','#FF5722','#4CAF50','#2196F3','#E91E63','#9C27B0','#FF9800','#00BCD4'];
-  confettiParts = [];
-
-  for (let i = 0; i < 180; i++) {
-    confettiParts.push({
-      x:    Math.random() * confCanvas.width,
-      y:    -20 - Math.random() * 100,
-      w:    6 + Math.random() * 8,
-      h:    10 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      rot:  Math.random() * 360,
-      vx:   (Math.random() - 0.5) * 5,
-      vy:   2 + Math.random() * 4,
-      vr:   (Math.random() - 0.5) * 8,
-      alpha: 1
-    });
-  }
-
-  if (!confettiRunning) {
-    confettiRunning = true;
-    animateConfetti();
-  }
-}
-
-function animateConfetti() {
-  confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-  confettiParts.forEach(p => {
-    p.x  += p.vx;
-    p.y  += p.vy;
-    p.rot += p.vr;
-    if (p.y > confCanvas.height * 0.7) p.alpha -= 0.02;
-    if (p.alpha <= 0) return;
-    confCtx.save();
-    confCtx.globalAlpha = p.alpha;
-    confCtx.translate(p.x, p.y);
-    confCtx.rotate(p.rot * Math.PI / 180);
-    confCtx.fillStyle = p.color;
-    confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-    confCtx.restore();
+function addHistory(winner){
+  history.unshift(winner);
+  if(history.length>12) history.pop();
+  const list=document.getElementById('historyList');
+  list.innerHTML='';
+  history.forEach(w=>{
+    const chip=document.createElement('span');
+    chip.className='history-chip'+(w.value>=15?' rare':'');
+    chip.textContent='৳'+w.label;
+    list.appendChild(chip);
   });
-
-  confettiParts = confettiParts.filter(p => p.alpha > 0);
-  if (confettiParts.length > 0) {
-    requestAnimationFrame(animateConfetti);
-  } else {
-    confettiRunning = false;
-    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-  }
 }
 
 // ─────────────────────────────────────────────
-//  STARFIELD GENERATION
+//  AUDIO
 // ─────────────────────────────────────────────
-function generateStars() {
-  const container = document.getElementById('stars');
-  for (let i = 0; i < 120; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    const size = 1 + Math.random() * 2.5;
-    star.style.cssText = `
-      width: ${size}px; height: ${size}px;
-      left: ${Math.random() * 100}%;
-      top:  ${Math.random() * 100}%;
-      --dur: ${1.5 + Math.random() * 3}s;
-      animation-delay: ${-Math.random() * 3}s;
-    `;
-    container.appendChild(star);
-  }
+let audioCtx=null;
+function getAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function playTickSound(){try{const a=getAudioCtx(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=600+Math.random()*200;o.type='triangle';g.gain.setValueAtTime(0.07,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.05);o.start(a.currentTime);o.stop(a.currentTime+0.05);}catch(e){}}
+function playSmallWinSound(){try{const a=getAudioCtx();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*0.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.15,t+0.04);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3);});}catch(e){}}
+function playWinSound(){try{const a=getAudioCtx();[523,659,784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';const t=a.currentTime+i*0.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.05);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.start(t);o.stop(t+0.4);});}catch(e){}}
+
+// ─────────────────────────────────────────────
+//  CONFETTI
+// ─────────────────────────────────────────────
+const confCanvas=document.getElementById('confetti-canvas');
+const confCtx=confCanvas.getContext('2d');
+let confettiParts=[],confettiRunning=false;
+function launchConfetti(){
+  confCanvas.width=window.innerWidth;confCanvas.height=window.innerHeight;
+  const colors=['#f0c040','#FF5722','#4CAF50','#2196F3','#E91E63','#9C27B0','#FF9800','#00BCD4'];
+  confettiParts=[];
+  for(let i=0;i<200;i++) confettiParts.push({x:Math.random()*confCanvas.width,y:-20-Math.random()*100,w:6+Math.random()*8,h:10+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,vx:(Math.random()-0.5)*5,vy:2+Math.random()*4,vr:(Math.random()-0.5)*8,alpha:1});
+  if(!confettiRunning){confettiRunning=true;animateConfetti();}
+}
+function animateConfetti(){
+  confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+  confettiParts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;if(p.y>confCanvas.height*0.7)p.alpha-=0.02;if(p.alpha<=0)return;confCtx.save();confCtx.globalAlpha=p.alpha;confCtx.translate(p.x,p.y);confCtx.rotate(p.rot*Math.PI/180);confCtx.fillStyle=p.color;confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);confCtx.restore();});
+  confettiParts=confettiParts.filter(p=>p.alpha>0);
+  if(confettiParts.length>0) requestAnimationFrame(animateConfetti);
+  else{confettiRunning=false;confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);}
 }
 
 // ─────────────────────────────────────────────
-//  INIT
+//  STARS
 // ─────────────────────────────────────────────
-window.addEventListener('load', () => {
-  generateStars();
-  resizeCanvas();
-});
-
-window.addEventListener('resize', () => {
-  resizeCanvas();
-  if (confettiRunning) {
-    confCanvas.width  = window.innerWidth;
-    confCanvas.height = window.innerHeight;
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<100;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=1+Math.random()*2.2;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${1.5+Math.random()*3}s;animation-delay:${-Math.random()*3}s;`;
+    c.appendChild(s);
   }
-});
+})();
+
+window.addEventListener('resize',()=>{if(confettiRunning){confCanvas.width=window.innerWidth;confCanvas.height=window.innerHeight;}});
 </script>
 </body>
 </html>
